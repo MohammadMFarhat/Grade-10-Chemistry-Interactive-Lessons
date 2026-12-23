@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grade 10 Chemistry – Interactive Lessons</title>
+<style>
+:root{--bg:#10163f;--bg2:#2a1b6b;--card:#ffffff17;--bd:#ffffff2e;--tx:#f5f7ff;--mu:#c1c9f5;--sh:0 14px 40px #0007}
+:root[data-theme=light]{--bg:#fff4e6;--bg2:#e6f4ff;--card:#ffffffd9;--bd:#2a1b6b22;--tx:#1c1d4d;--mu:#55579a;--sh:0 12px 30px #2a1b6b22}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+html{background:var(--bg)}body{margin:0;font-family:system-ui,"Segoe UI",Roboto,sans-serif;background:linear-gradient(160deg,var(--bg2),var(--bg)) no-repeat;background-size:100% 100%;color:var(--tx);min-height:100vh;overflow-x:hidden}
+canvas#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:1300px;margin:0 auto;padding:1rem 1.2rem 3rem}
+.bar{display:flex;justify-content:flex-end;gap:.6rem}
+.bar button{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;padding:.5rem 1.1rem;font-weight:800;font-size:1rem;cursor:pointer;backdrop-filter:blur(8px);transition:.2s}
+.bar button:hover{transform:translateY(-3px) scale(1.05)}
+header{text-align:center;padding:1.2rem 0 .4rem}
+.atom{width:120px;height:120px;margin:0 auto .4rem;position:relative}
+.atom i{position:absolute;inset:0;border:4px solid;border-radius:50%;animation:sp 6s linear infinite}
+.atom i:nth-child(1){border-color:#ff5c8a transparent #ffb84d transparent;transform:rotateX(70deg)}
+.atom i:nth-child(2){border-color:#35d0ff transparent #7cff6b transparent;transform:rotateX(70deg) rotateZ(60deg);animation-duration:8s}
+.atom i:nth-child(3){border-color:#b388ff transparent #ffe14d transparent;transform:rotateX(70deg) rotateZ(120deg);animation-duration:10s}
+.atom b{position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#ff7a3d);box-shadow:0 0 28px #ff7a3d;animation:pu 2s ease-in-out infinite}
+@keyframes sp{to{rotate:360deg}}@keyframes pu{50%{transform:scale(1.2)}}
+h1{font-size:clamp(2rem,5.5vw,4rem);margin:.2rem 0;background:linear-gradient(90deg,#ff5c8a,#ffb84d,#7cff6b,#35d0ff,#b388ff,#ff5c8a);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:250%;animation:fl 8s linear infinite;line-height:1.1}
+@keyframes fl{to{background-position:250% 0}}
+.sub{color:var(--mu);font-size:clamp(1.05rem,2vw,1.35rem);margin:.4rem 0}
+.by{display:inline-block;margin-top:.5rem;padding:.4rem 1.1rem;border-radius:99px;background:linear-gradient(90deg,#35d0ff66,#b388ff66,#ff5c8a66);font-weight:800}
+.tools{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;align-items:center;margin:1.4rem 0 .6rem}
+#q{flex:1 1 280px;max-width:480px;padding:.85rem 1.3rem;border-radius:99px;border:2px solid var(--bd);background:var(--card);color:var(--tx);font-size:1.1rem;outline:none}
+#q:focus{box-shadow:0 0 0 4px #35d0ff88}
+.pills{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:1rem}
+.pills a{padding:.45rem 1rem;border-radius:99px;color:#fff;font-weight:800;text-decoration:none;box-shadow:var(--sh);transition:.2s}
+.pills a:hover{transform:translateY(-3px) rotate(-2deg)}
+section.ch{margin:2rem 0}
+section.ch h2{display:flex;align-items:center;gap:.7rem;font-size:clamp(1.4rem,3vw,2.1rem);margin:0 0 1rem;padding:.6rem 1.1rem;border-radius:20px;color:#fff;box-shadow:var(--sh);background:linear-gradient(90deg,var(--c1),var(--c2))}
+section.ch h2 span.e{font-size:1.6em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.2rem}
+.card{position:relative;display:flex;flex-direction:column;text-decoration:none;color:var(--tx);background:var(--card);border:2px solid var(--bd);border-radius:24px;padding:1.3rem 1.2rem 1.2rem;box-shadow:var(--sh);backdrop-filter:blur(10px);overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:linear-gradient(90deg,var(--c1),var(--c2))}
+.card:hover{transform:translateY(-8px) rotate(-.6deg);border-color:var(--c1);box-shadow:0 20px 50px color-mix(in srgb,var(--c1) 45%,transparent)}
+.ico{font-size:3rem;line-height:1;margin-bottom:.4rem;display:inline-block;animation:bob 3s ease-in-out infinite}
+.card:hover .ico{animation:wig .6s}
+@keyframes bob{50%{transform:translateY(-6px)}}@keyframes wig{25%{transform:rotate(-14deg) scale(1.2)}75%{transform:rotate(14deg) scale(1.2)}}
+.tag{align-self:flex-start;font-size:.78rem;font-weight:800;padding:.2rem .7rem;border-radius:99px;color:#fff;background:linear-gradient(90deg,var(--c1),var(--c2));margin-bottom:.5rem}
+.card h3{margin:.1rem 0 .5rem;font-size:1.25rem;line-height:1.25}
+.card p{margin:0 0 1rem;color:var(--mu);font-size:1rem;line-height:1.45;flex:1}
+.go{align-self:flex-start;padding:.55rem 1.2rem;border-radius:99px;font-weight:800;color:#fff;background:linear-gradient(90deg,var(--c1),var(--c2))}
+.card:hover .go{letter-spacing:.04em}
+.rel{outline:2px dashed var(--c1);outline-offset:-8px}
+.none{display:none;text-align:center;font-size:1.3rem;color:var(--mu);margin:2rem}
+.tips{margin:2.5rem auto 0;max-width:900px;padding:1.2rem 1.5rem;border-radius:22px;background:var(--card);border:2px dashed var(--bd);color:var(--mu);font-size:1.05rem;line-height:1.6;text-align:center}
+footer{text-align:center;margin-top:2rem;color:var(--mu);font-weight:700}
+.hide{display:none!important}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.atom{width:90px;height:90px}}
+@media(min-width:1800px){html{font-size:22px}.wrap{max-width:1800px}}
+</style></head><body>
+<canvas id="bg"></canvas>
+<div class="wrap">
+<div class="bar"><button id="bl" onclick="setL()">FR 🇫🇷</button><button id="bt" onclick="setT()">☀️</button></div>
+<header>
+<div class="atom"><i></i><i></i><i></i><b></b></div>
+<h1 data-en="Grade 10 Chemistry" data-fr="Chimie – Grade 10">Grade 10 Chemistry</h1>
+<p class="sub" data-en="⚗️ Interactive lessons: 3D molecules, virtual labs, games and quizzes! Pick a lesson and start exploring. 🚀" data-fr="⚗️ Leçons interactives : molécules 3D, laboratoires virtuels, jeux et quiz ! Choisis une leçon et lance-toi. 🚀">⚗️ Interactive lessons</p>
+<span class="by" data-en="Prepared by Mohammad Farhat" data-fr="Préparé par Mohammad Farhat">Prepared by Mohammad Farhat</span>
+</header>
+<div class="tools"><input id="q" type="search" placeholder="🔍 Search a lesson…" oninput="flt()"></div>
+<div class="pills">
+<a href="#c4" style="background:linear-gradient(90deg,#ff5c8a,#ff9a3d)" data-en="🧪 Chapter 4" data-fr="🧪 Chapitre 4">🧪 Chapter 4</a>
+<a href="#c5" style="background:linear-gradient(90deg,#17b890,#35a7ff)" data-en="🔥 Chapter 5" data-fr="🔥 Chapitre 5">🔥 Chapter 5</a>
+<a href="#c6" style="background:linear-gradient(90deg,#8a5cff,#e04fd8)" data-en="🍋 Chapter 6" data-fr="🍋 Chapitre 6">🍋 Chapter 6</a>
+</div>
+
+<section class="ch" id="c4" style="--c1:#ff5c8a;--c2:#ff9a3d">
+<h2><span class="e">🧪</span><span data-en="Chapter 4 – Quantity of Matter and Concentration of Solutions" data-fr="Chapitre 4 – Quantité de matière et concentration des solutions">Chapter 4 – Quantity of Matter and Concentration of Solutions</span></h2>
+<div class="grid">
+<a class="card" href="Grade_10_Chapter_4_Part_1_Number_of_Moles_and_Quantity_of_Matter.html" style="--c1:#ff5c8a;--c2:#ff8a5c"><span class="ico">⚖️</span><span class="tag" data-en="Chapter 4 · Part 1" data-fr="Chapitre 4 · Partie 1">Chapter 4 · Part 1</span><h3 data-en="Number of Moles and Quantity of Matter" data-fr="Nombre de moles et quantité de matière">Number of Moles and Quantity of Matter</h3><p data-en="Count atoms by the mole, build molar masses in 3D, and convert mass, particles and gas volume." data-fr="Compte les atomes avec la mole, construis des masses molaires en 3D et convertis masse, particules et volume de gaz.">Count atoms by the mole, build molar masses in 3D, and convert mass, particles and gas volume.</p><span class="go" data-en="Start ▶" data-fr="Commencer ▶">Start ▶</span></a>
+<a class="card" href="Grade_10_Chapter_4_Part_2_Molecular_Formula_and_Law_of_Definite_Proportions.html" style="--c1:#ff8a3d;--c2:#ffc43d"><span class="ico">🔬</span><span class="tag" data-en="Chapter 4 · Part 2" data-fr="Chapitre 4 · Partie 2">Chapter 4 · Part 2</span><h3 data-en="Molecular Formula and the Law of Definite Proportions" data-fr="Formule moléculaire et loi des proportions définies">Molecular Formula and the Law of Definite Proportions</h3><p data-en="Discover the law of definite proportions, percent by mass, and how to find a molecular formula, with exam-style exercises." data-fr="Découvre la loi des proportions définies, le pourcentage massique et comment trouver une formule moléculaire, avec des exercices type examen.">Discover the law of definite proportions, percent by mass, and how to find a molecular formula, with exam-style exercises.</p><span class="go" data-en="Start ▶" data-fr="Commencer ▶">Start ▶</span></a>
+<a class="card" href="Grade_10_Chapter_4_Part_3_Concentrations_of_Solutions.html" style="--c1:#e0457b;--c2:#b04dff"><span class="ico">🥤</span><span class="tag" data-en="Chapter 4 · Part 3" data-fr="Chapitre 4 · Partie 3">Chapter 4 · Part 3</span><h3 data-en="Molar Concentration of Solutions" data-fr="Concentration molaire des solutions">Molar Concentration of Solutions</h3><p data-en="Fill a beaker to see concentration, density and percent by mass, and learn the laboratory glassware." data-fr="Remplis un bécher pour voir concentration, masse volumique et pourcentage massique, et découvre la verrerie de laboratoire.">Fill a beaker to see concentration, density and percent by mass, and learn the laboratory glassware.</p><span class="go" data-en="Start ▶" data-fr="Commencer ▶">Start ▶</span></a>
+<a class="card rel" href="Grade_10_Chemistry_Preparation_of_Solutions_Dissolution_and_Dilution_chapter_4_related.html" style="--c1:#ffb400;--c2:#ff5c8a"><span class="ico">🧫</span><span class="tag" data-en="⭐ Bonus lab · Chapter 4" data-fr="⭐ Labo bonus · Chapitre 4">⭐ Bonus lab · Chapter 4</span><h3 data-en="Preparation of Solutions: Dissolution, Dilution and Dilution Factor" data-fr="Préparation des solutions : dissolution, dilution et facteur de dilution">Preparation of Solutions: Dissolution, Dilution and Dilution Factor</h3><p data-en="Prepare solutions step by step by dissolving a solid and by diluting a stock solution." data-fr="Prépare des solutions pas à pas par dissolution d'un solide et par dilution d'une solution mère.">Prepare solutions step by step by dissolving a solid and by diluting a stock solution.</p><span class="go" data-en="Start ▶" data-fr="Commencer ▶">Start ▶</span></a>
+</div></section>
+
+<section class="ch" id="c5" style="--c1:#17b890;--c2:#35a7ff">
+<h2><span class="e">🔥</span><span data-en="Chapter 5 – Chemical Transformation" data-fr="Chapitre 5 – Transformation chimique">Chapter 5 – Chemical Transformation</span></h2>
+<div class="grid">
+<a class="card" href="Grade_10_Chapter_5_Chemical_Transformation.html" style="--c1:#17b890;--c2:#35d0ff"><span class="ico">💥</span><span class="tag" data-en="Chapter 5" data-fr="Chapitre 5">Chapter 5</span><h3 data-en="Chemical Transformation" data-fr="Transformation chimique">Chemical Transformation</h3><p data-en="See the evidence of a reaction on a virtual bench, watch atoms rearrange, balance equations with 3D molecules, and explore the table of progress, purity and yield." data-fr="Observe les preuves d'une réaction sur une paillasse virtuelle, vois les atomes se réarranger, équilibre des équations avec des molécules 3D et explore le tableau d'avancement, la pureté et le rendement.">See the evidence of a reaction on a virtual bench, watch atoms rearrange, balance equations with 3D molecules, and explore the table of progress, purity and yield.</p><span class="go" data-en="Start ▶" data-fr="Commencer ▶">Start ▶</span></a>
+<a class="card rel" href="Grade_10_Stoichiometry_Mole_Ratios_Limiting_and_Excess_Reactants_chapter_5_related.html" style="--c1:#35a7ff;--c2:#7c5cff"><span class="ico">🧮</span><span class="tag" data-en="⭐ Bonus lesson · Chapter 5" data-fr="⭐ Leçon bonus · Chapitre 5">⭐ Bonus lesson · Chapter 5</span><h3 data-en="Stoichiometry: Mole Ratios, Limiting and Excess Reactants" data-fr="Stœchiométrie : rapports molaires, réactifs limitant et en excès">Stoichiometry: Mole Ratios, Limiting and Excess Reactants</h3><p data-en="Move the advancement x, find the limiting reactant, fill progress tables, solve masses and gas volumes, and measure a percent yield." data-fr="Fais varier l'avancement x, trouve le réactif limitant, remplis des tableaux d'avancement, calcule masses et volumes de gaz et mesure un rendement.">Move the advancement x, find the limiting reactant, fill progress tables, solve masses and gas volumes, and measure a percent yield.</p><span class="go" data-en="Start ▶" data-fr="Commencer ▶">Start ▶</span></a>
+</div></section>
+
+<section class="ch" id="c6" style="--c1:#8a5cff;--c2:#e04fd8">
+<h2><span class="e">🍋</span><span data-en="Chapter 6 – Acids and Bases" data-fr="Chapitre 6 – Acides et bases">Chapter 6 – Acids and Bases</span></h2>
+<div class="grid">
+<a class="card" href="Grade_10_Chapter_6_Acids_and_Bases.html" style="--c1:#8a5cff;--c2:#e04fd8"><span class="ico">🌈</span><span class="tag" data-en="Chapter 6" data-fr="Chapitre 6">Chapter 6</span><h3 data-en="Acids and Bases" data-fr="Acides et bases">Acids and Bases</h3><p data-en="Watch the proton jump from acid to base in 3D, slide along the pH scale, mix solutions and run a virtual titration." data-fr="Regarde le proton sauter de l'acide à la base en 3D, parcours l'échelle de pH, mélange des solutions et réalise un dosage virtuel.">Watch the proton jump from acid to base in 3D, slide along the pH scale, mix solutions and run a virtual titration.</p><span class="go" data-en="Start ▶" data-fr="Commencer ▶">Start ▶</span></a>
+</div></section>
+
+<div class="none" id="none" data-en="😕 No lesson found. Try another word!" data-fr="😕 Aucune leçon trouvée. Essaie un autre mot !">😕 No lesson found.</div>
+<div class="tips" data-en="💡 Tip: each lesson has a dark/light button, a calculator, show/hide answers and an EN/FR switch. Use a laptop, tablet or phone." data-fr="💡 Astuce : chaque leçon a un bouton sombre/clair, une calculatrice, afficher/masquer les réponses et un bouton EN/FR. Utilise un ordinateur, une tablette ou un téléphone.">💡 Tip</div>
+<footer data-en="Grade 10 Chemistry · Prepared by Mohammad Farhat" data-fr="Chimie Grade 10 · Préparé par Mohammad Farhat">Grade 10 Chemistry</footer>
+</div>
+<script>
+var L='en';try{L=localStorage.getItem('g10l')||'en'}catch(e){}
+function ap(){document.documentElement.lang=L;document.querySelectorAll('[data-en]').forEach(function(e){e.textContent=e.getAttribute('data-'+L)});
+document.getElementById('bl').textContent=L=='en'?'FR 🇫🇷':'EN 🇬🇧';
+document.getElementById('q').placeholder=L=='en'?'🔍 Search a lesson…':'🔍 Chercher une leçon…';
+document.title=L=='en'?'Grade 10 Chemistry – Interactive Lessons':'Chimie Grade 10 – Leçons interactives';flt()}
+function setL(){L=L=='en'?'fr':'en';try{localStorage.setItem('g10l',L)}catch(e){}ap()}
+function setT(){var r=document.documentElement,l=r.getAttribute('data-theme')=='light';r.setAttribute('data-theme',l?'dark':'light');document.getElementById('bt').textContent=l?'☀️':'🌙';try{localStorage.setItem('g10t',l?'dark':'light')}catch(e){}}
+try{var t=localStorage.getItem('g10t');if(t=='light'){document.documentElement.setAttribute('data-theme','light');document.getElementById('bt').textContent='🌙'}}catch(e){}
+function flt(){var q=document.getElementById('q').value.toLowerCase().trim(),n=0;
+document.querySelectorAll('.card').forEach(function(c){var m=!q||c.textContent.toLowerCase().indexOf(q)>-1;c.classList.toggle('hide',!m);if(m)n++});
+document.querySelectorAll('section.ch').forEach(function(s){s.classList.toggle('hide',!s.querySelector('.card:not(.hide)'))});
+document.getElementById('none').style.display=n?'none':'block'}
+ap();
+var cv=document.getElementById('bg'),cx=cv.getContext('2d'),W,H,P=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);
+var cols=['#ff5c8a','#ffb84d','#7cff6b','#35d0ff','#b388ff'];
+for(var i=0;i<28;i++)P.push({x:Math.random()*W,y:Math.random()*H,r:6+Math.random()*12,vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5,c:cols[i%5]});
+function dr(){cx.clearRect(0,0,W,H);cx.globalAlpha=.35;
+for(var i=0;i<P.length;i++){var a=P[i];a.x+=a.vx;a.y+=a.vy;if(a.x<-20)a.x=W+20;if(a.x>W+20)a.x=-20;if(a.y<-20)a.y=H+20;if(a.y>H+20)a.y=-20;
+for(var j=i+1;j<P.length;j++){var b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<120){cx.strokeStyle='#ffffff';cx.lineWidth=2;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}}
+for(var k=0;k<P.length;k++){var p=P[k];var g=cx.createRadialGradient(p.x-p.r/3,p.y-p.r/3,1,p.x,p.y,p.r);g.addColorStop(0,'#fff');g.addColorStop(1,p.c);cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}
+requestAnimationFrame(dr)}dr();
+</script></body></html>
